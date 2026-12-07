@@ -29,8 +29,11 @@ setopt PROMPT_SUBST
 PROMPT='%F{green}%~%f ${vcs_info_msg_0_}%F{yellow}λ%f '
 
 
-# Word movement: WezTerm maps Cmd+Left/Right to Esc-b / Esc-f
+# macOS-style movement: WezTerm sends Ctrl-A/E for Cmd+Left/Right
+# and Esc-b/f for Option+Left/Right
 bindkey -e
+bindkey '^A' beginning-of-line
+bindkey '^E' end-of-line
 bindkey '^[b' backward-word
 bindkey '^[f' forward-word
 

@@ -45,10 +45,14 @@ else
 end
 
 
--- Cmd+Left/Right jump by word in the shell (send Esc-b / Esc-f).
+-- macOS-style line and word movement in the shell.
+-- Cmd+Left/Right: beginning/end of line (Ctrl-A / Ctrl-E)
+-- Option+Left/Right: backward/forward word (Esc-b / Esc-f)
 config.keys = {
-  { key = "LeftArrow", mods = "CMD", action = wezterm.action.SendString("\x1bb") },
-  { key = "RightArrow", mods = "CMD", action = wezterm.action.SendString("\x1bf") },
+  { key = "LeftArrow", mods = "CMD", action = wezterm.action.SendString("\x01") },
+  { key = "RightArrow", mods = "CMD", action = wezterm.action.SendString("\x05") },
+  { key = "LeftArrow", mods = "OPT", action = wezterm.action.SendString("\x1bb") },
+  { key = "RightArrow", mods = "OPT", action = wezterm.action.SendString("\x1bf") },
 }
 
 return config
