@@ -28,6 +28,12 @@ zstyle ':vcs_info:*' enable git
 setopt PROMPT_SUBST
 PROMPT='%F{green}%~%f ${vcs_info_msg_0_}%F{yellow}λ%f '
 
+
+# Word movement: WezTerm maps Cmd+Left/Right to Esc-b / Esc-f
+bindkey -e
+bindkey '^[b' backward-word
+bindkey '^[f' forward-word
+
 # ==============================================================================
 # ENVIRONMENT VARIABLES
 # ==============================================================================

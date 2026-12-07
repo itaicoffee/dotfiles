@@ -44,4 +44,11 @@ else
   config.initial_cols = 120
 end
 
+
+-- Cmd+Left/Right jump by word in the shell (send Esc-b / Esc-f).
+config.keys = {
+  { key = "LeftArrow", mods = "CMD", action = wezterm.action.SendString("\x1bb") },
+  { key = "RightArrow", mods = "CMD", action = wezterm.action.SendString("\x1bf") },
+}
+
 return config

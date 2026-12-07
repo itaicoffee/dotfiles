@@ -24,10 +24,8 @@ alt - h : yabai -m window --focus west || yabai -m window --focus east
 alt - j : yabai -m window --focus south || yabai -m window --focus north
 alt - k : yabai -m window --focus north || yabai -m window --focus south
 alt - l : yabai -m window --focus east || yabai -m window --focus west
-alt - left : yabai -m window --focus west || yabai -m window --focus east
-alt - down : yabai -m window --focus south || yabai -m window --focus north
-alt - up : yabai -m window --focus north || yabai -m window --focus south
-alt - right : yabai -m window --focus east || yabai -m window --focus west
+# Leave arrow keys unbound so Cmd/Option+Left/Right keep working for
+# word and line movement. Use alt-hjkl to move focus between windows.
 
 # moves focus between spaces 
 alt - 1 : yabai -m space --focus 1
