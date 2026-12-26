@@ -3,5 +3,6 @@
 
 # machine-specific / local-only files
 /profile
+/app/build/
 bin/dict
 .claude/settings.local.json

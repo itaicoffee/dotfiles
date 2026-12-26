@@ -11,6 +11,8 @@ BIN_DIR := $(HOME_DIR)/.local/bin
 CONFIG_DIR := $(HOME_DIR)/.config
 XBAR_PLUGINS_DIR := $(HOME_DIR)/Library/Application\ Support/xbar/plugins
 LEGACY_BIN_DIR := /usr/local/bin
+# Set INSTALL_APP=0 to skip building the settings app
+INSTALL_APP ?= 1
 
 # Default target
 .PHONY: all
@@ -20,7 +22,7 @@ all: install
 # Note: check-chrome-profiles is interactive and intentionally NOT part of
 # install. Run it separately when setting up a new machine.
 .PHONY: install
-install: check_brew install_packages create_dirs install_configs install_bin install_xbar install-zshrc ensure-profile ensure_services_running
+install: check_brew install_packages create_dirs install_configs install_bin install_xbar install-zshrc ensure-profile ensure_services_running install_app
 
 # Check if Homebrew is installed
 .PHONY: check_brew
@@ -118,6 +120,25 @@ install_xbar:
 		echo "Linked: $$filename"; \
 	done
 
+# Build the settings app and copy it to /Applications. A failed build is only a
+# warning: the dotfiles work without the app.
+.PHONY: install_app
+install_app:
+	@if [ "$(INSTALL_APP)" = "0" ]; then \
+		echo "Skipping Dotfiles.app"; \
+	elif ! xcrun --find swiftc >/dev/null 2>&1; then \
+		echo "⚠️ Skipping Dotfiles.app: needs the Command Line Tools (xcode-select --install)"; \
+	else \
+		"$(DOTFILES_DIR)/app/build.sh" --install || echo "⚠️ Dotfiles.app did not build. Everything else is installed."; \
+	fi
+
+# Check that the app reads and writes the config files correctly
+.PHONY: test_app
+test_app:
+	@mkdir -p "$(DOTFILES_DIR)/app/build"
+	@swiftc -o "$(DOTFILES_DIR)/app/build/tests" $(DOTFILES_DIR)/app/Sources/Core/*.swift $(DOTFILES_DIR)/app/Tests/main.swift
+	@"$(DOTFILES_DIR)/app/build/tests" "$(DOTFILES_DIR)"
+
 # Start services
 .PHONY: start_services
 start_services:
@@ -187,6 +208,12 @@ uninstall:
 		filename=$$(basename $$file); \
 		rm -f "$(XBAR_PLUGINS_DIR)/$$filename"; \
 	done
+	@for dir in /Applications "$(HOME_DIR)/Applications"; do \
+		if [ -f "$$dir/Dotfiles.app/Contents/Resources/stamp" ]; then \
+			echo "Removing $$dir/Dotfiles.app"; \
+			rm -rf "$$dir/Dotfiles.app"; \
+		fi; \
+	done
 	@echo "~/.profile was kept (it holds machine-specific settings). Remove it manually if desired."
 
 # Remove symlinks that older versions of this Makefile created in /usr/local/bin
@@ -228,6 +255,7 @@ help:
 	@echo "  ensure_services_running - Make sure all services are running"
 	@echo "  uninstall               - Remove all installed dotfiles"
 	@echo "  cleanup-legacy-bin      - Remove old /usr/local/bin symlinks (needs sudo)"
+	@echo "  test_app                - Test how the app reads and edits the config files"
 	@echo "  lint                    - Lint zshrc and shell scripts"
 	@echo "  help                    - Show this help message"
 	@echo ""
@@ -237,6 +265,7 @@ help:
 	@echo "  install_configs - Install configuration files"
 	@echo "  install_bin     - Install bin scripts to ~/.local/bin"
 	@echo "  install_xbar    - Install xbar plugins"
+	@echo "  install_app     - Build the settings app and copy it to /Applications"
 	@echo "  install-zshrc   - Symlink ~/.zshrc to the repo zshrc"
 	@echo "  ensure-profile  - Create local ~/.profile for machine-specific settings"
 	@echo ""

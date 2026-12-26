@@ -17,7 +17,6 @@ cmd + shift - p : if [ -d "/Applications/Spotify.app" ] || [ -d "$HOME/Applicati
 cmd + shift - t : "$HOME/Documents/Code/dotfiles/bin/open-x"
 cmd + shift - s : open -a "Signal"
 cmd + shift - w : open -a /Applications/WhatsApp.app
-cmd + shift - o : "$HOME/.local/bin/opencode-quake"
 
 # moves focus between windows in the current focused display
 alt - h : yabai -m window --focus west || yabai -m window --focus east

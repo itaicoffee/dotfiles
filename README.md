@@ -21,6 +21,29 @@ profiles, run separately:
 make check-chrome-profiles
 ```
 
+## Settings app
+
+`make install` also builds **Dotfiles.app** into `/Applications`: a native
+window onto the files in this repo. There is no database and no second copy of
+anything. The app reads the same `skhdrc`, `yabairc`, `wezterm.lua`, `zshrc` and
+`book_config.json` you would edit by hand, changes only the lines you touch, and
+picks up edits made in any other editor.
+
+- Click a row to open it, click away to save. `Cmd-Z` undoes any change.
+- Start typing anywhere to find a setting; `cmd shift l` finds what those keys do.
+- `Cmd-E` switches between the settings and the file itself.
+- **Changes** lists what differs from the last commit, ready to commit and push.
+- **This Mac** shows what is linked and running, and can run `make` for you.
+
+The source is in `app/`: Swift, no dependencies, built with the Command Line
+Tools. Without them `make` skips the app and installs everything else.
+
+```
+make install_app            # build and install only the app
+make install INSTALL_APP=0  # everything except the app
+make test_app               # check that the app edits the config files correctly
+```
+
 ## Lint
 
 ```

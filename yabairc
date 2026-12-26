@@ -7,7 +7,7 @@ yabai -m config bottom_padding   8
 yabai -m config left_padding     8
 yabai -m config right_padding    8
 yabai -m config auto_balance     on
-yabai -m config window_animation_duration 0.0
+yabai -m config window_animation_duration 0.10
 
 # mouse helpers
 yabai -m config mouse_modifier   alt
@@ -20,7 +20,6 @@ yabai -m rule --add app="^App Store$"       manage=off
 yabai -m rule --add app="^Zoom$"            manage=off
 yabai -m rule --add app="^Simulator$"       manage=off
 yabai -m rule --add app="^Photos$"          manage=off
-yabai -m rule --add app="^(WezTerm|wezterm-gui)$" title="^(opencode-quake|OpenCode|OC )" manage=off sticky=on sub-layer=above
 yabai -m rule --add app="^Calendar$" title=".*" manage=off
 
 # Label available spaces and route apps by role. Missing spaces are skipped so
